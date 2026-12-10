@@ -4,6 +4,7 @@ import { formatDate, formatDateTime, todayISO } from "@/lib/dates";
 import { accuracyText, PHASE_TITLES, summarize, welcomeDate, ItemState } from "@/lib/progress";
 import { requireResident } from "@/lib/session";
 import { ResidentHeader } from "@/components/ResidentHeader";
+import { latestBoardQuestion } from "@/lib/board";
 import { StatusChip } from "@/components/StatusChip";
 import { CheckItem } from "@/components/CheckItem";
 import { LinkButton } from "@/components/LinkButton";
@@ -57,6 +58,7 @@ export default async function Home() {
   const settings = cfg.settings;
   const firstName = r.preferred_name?.trim() || r.first_name;
   const wd = welcomeDate(cfg, r.group_number);
+  const board = settings["board.enabled"] === "true" ? await latestBoardQuestion(r.id) : null;
 
   return (
     <>
@@ -86,6 +88,29 @@ export default async function Home() {
             </a>
           ))}
         </nav>
+
+        {board && (
+          <section className="card flex flex-wrap items-center justify-between gap-3 !border-teal-light" aria-labelledby="board-h">
+            <div className="min-w-0">
+              <h2 id="board-h" className="h3">
+                💬 Cohort board
+              </h2>
+              <p className="text-muted">
+                {board.latest ? (
+                  <>
+                    Newest question: <span className="text-ink">{board.latest}</span>
+                    {board.answered ? " · You answered" : ""}
+                  </>
+                ) : (
+                  "Introduce yourself and get to know your fellow residents."
+                )}
+              </p>
+            </div>
+            <Link href="/board" className="btn-small">
+              {board.latest && !board.answered ? "Answer" : "Open the board"}
+            </Link>
+          </section>
+        )}
 
         <PraxisPanel praxis={b.praxis} settings={settings} />
 

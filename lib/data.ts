@@ -24,6 +24,7 @@ export type Resident = {
   locked: boolean;
   praxis_exempt: boolean | null;
   last_active_at: Date | null;
+  board_emails?: boolean;
 };
 
 export type PhaseItem = {

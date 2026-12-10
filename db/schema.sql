@@ -172,3 +172,28 @@ create table if not exists media_files (
   size_bytes    bigint not null,
   created_at    timestamptz not null default now()
 );
+
+-- Cohort board: questions posed by the CTR team, answered by residents (with one level of replies).
+create table if not exists board_prompts (
+  id             uuid primary key default gen_random_uuid(),
+  question       text not null,
+  details        text,
+  created_at     timestamptz not null default now(),
+  closed         boolean not null default false,   -- closed: visible, but no new answers
+  emailed_at     timestamptz,
+  emailed_count  int
+);
+create table if not exists board_posts (
+  id           uuid primary key default gen_random_uuid(),
+  prompt_id    uuid not null references board_prompts(id) on delete cascade,
+  parent_id    uuid references board_posts(id) on delete cascade,  -- set for replies
+  resident_id  uuid references residents(id) on delete cascade,     -- null = posted by the CTR team
+  body         text not null,
+  hidden       boolean not null default false,                      -- hidden by an admin
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+create index if not exists board_posts_prompt_idx on board_posts (prompt_id, created_at);
+-- One answer per resident per question (replies are separate).
+create unique index if not exists board_posts_one_answer on board_posts (prompt_id, resident_id) where parent_id is null and resident_id is not null;
+alter table residents add column if not exists board_emails boolean not null default true;

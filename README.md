@@ -21,6 +21,7 @@ five prework modules, and HR/summer prep. The CTR team sees everyone's progress 
 | `SESSION_SECRET` | Long random string that signs sign-in cookies. Generate with `openssl rand -hex 32`. |
 | `PIN_ENCRYPTION_KEY` | Long random string that encrypts resident PINs at rest. Generate with `openssl rand -hex 32`. **Never change it** after residents set PINs, or their PINs can't be read (they'd need resets). |
 | `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` | Used only for audio uploads (Supabase Storage). Set for you by Vercel's Supabase integration; if you set them yourself, they're in Supabase → Project Settings → API. Without them, admins can still paste audio links. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Optional. Lets the cohort board email residents about new questions. Gmail/Google Workspace: `smtp.gmail.com`, port `465`, and an **app password** (Google Account → Security → 2-Step Verification → App passwords). `EMAIL_FROM` is optional, e.g. `CTR Team <ctr@school.org>`. |
 | `APP_TIME_ZONE` | Optional. Defaults to `America/New_York`; used for "today" in due dates. |
 
 Copy `.env.example` to `.env.local` for local development.
@@ -82,6 +83,14 @@ Vercel integration can delete the database.
 - **Due dates and links:** Admin → Settings. Group welcome-email dates and per-group overrides: Admin → Groups.
 - **Prework Update email:** Admin → Completion → "Prework status export" (filter by group first). Columns match last year's merge fields.
 - **Mentor Match responses:** Admin → Mentor Match (filter, view, edit, reopen, CSV export). Admin only: includes identity preferences.
+
+## Cohort board
+
+Admin → **Cohort board**: turn the board on or off, set the welcome message, and pose questions. Residents answer each question
+once (and can edit or delete their answer) and reply to each other. Turning the board off hides it from residents but keeps every post.
+- **Email alerts:** tick "Email residents" when posting a question (needs the `SMTP_*` settings above). It goes to every active,
+  non-sample resident with an email on the Roster, by Bcc. Residents can turn these emails off at the top of the board.
+- **Moderation:** hide or delete any post or reply; post or reply as "CTR Team"; close a question to new answers.
 
 ## Editing module content
 

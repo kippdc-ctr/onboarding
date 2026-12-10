@@ -1,3 +1,4 @@
+import { emailConfigured } from "@/lib/email";
 import { databaseUrl, newClient, sql } from "@/lib/db";
 import { explainDbError, missingSettings } from "@/lib/setup";
 import { storageMode } from "@/lib/storage";
@@ -137,8 +138,15 @@ export default async function SetupCheck({ searchParams }: { searchParams: Promi
     ok: sm !== "none",
     detail: sm === "supabase" ? "Supabase Storage is configured." : sm === "local" ? "Local development folder." : "Not set up: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are missing. Pasting audio links still works.",
   });
+  checks.push({
+    label: "Cohort board emails (optional)",
+    ok: emailConfigured(),
+    detail: emailConfigured()
+      ? "Email is set up (SMTP)."
+      : "Not set up: SMTP_HOST, SMTP_USER, and SMTP_PASS are missing. The board works; it just can't email residents about new questions.",
+  });
   if (deep && checks[1]?.ok) checks.push(...(await deepChecks()));
-  const allOk = checks.filter((c) => !c.label.startsWith("Audio")).every((c) => c.ok);
+  const allOk = checks.filter((c) => !c.label.includes("(optional)")).every((c) => c.ok);
 
   return (
     <main id="main" className="mx-auto max-w-2xl px-4 py-10">

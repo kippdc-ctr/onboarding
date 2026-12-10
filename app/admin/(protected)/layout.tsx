@@ -13,6 +13,7 @@ const NAV = [
   ["/admin/content", "Module content"],
   ["/admin/forms/mentor-match", "About You"],
   ["/admin/slides", "Intro slides"],
+  ["/admin/board", "Cohort board"],
   ["/admin/settings", "Settings"],
   ["/admin/flags", "Content flags"],
   ["/admin/data", "Data"],

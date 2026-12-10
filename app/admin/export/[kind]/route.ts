@@ -96,7 +96,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ kind
 
   if (kind === "all") {
     // Full JSON backup of everything, for end-of-year export before deleting a cohort.
-    const tables = ["groups", "residents", "phase_items", "item_checks", "praxis_status", "modules", "group_due_overrides", "module_progress", "quiz_attempts", "reflections", "checklist_items", "activity_results", "form_responses", "settings"];
+    const tables = ["groups", "residents", "phase_items", "item_checks", "praxis_status", "modules", "group_due_overrides", "module_progress", "quiz_attempts", "reflections", "checklist_items", "activity_results", "form_responses", "settings", "board_prompts", "board_posts"];
     const out: Record<string, unknown> = { exported_at: new Date().toISOString() };
     for (const t of tables) {
       const rows = await sql.unsafe(`select * from ${t}`);
